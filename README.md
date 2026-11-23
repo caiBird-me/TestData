@@ -17,12 +17,11 @@ py src\main.py stats      # 查看打板虚拟盘统计
 py src\main.py backtest [etf|smallcap] [起始年 结束年]  # 回测（低频两模式/打板）
 ```
 
-云端部署后全自动，结果推送到微信（Server酱）。
+云端部署后全自动，报告留档在 `data/logs/`（2026-11-23 起停止微信/邮件推送，详见 `config.yaml` 的 `notify` 段）。
 
 ## 部署三步（云端全自动）
 
-1. **注册 Server酱**（已配置则跳过）：[sct.ftqq.com](https://sct.ftqq.com) 微信扫码 → 复制 SendKey
-2. **推送到 GitHub**：
+1. **推送到 GitHub**：
    - 把 `~/.ssh/id_ed25519_github.pub`（部署时生成）内容添加到 GitHub → Settings → SSH and GPG keys → New SSH key
    - 在 GitHub 新建空仓库（如 `gp`），然后：
      ```
@@ -33,6 +32,8 @@ py src\main.py backtest [etf|smallcap] [起始年 结束年]  # 回测（低频�
 3. **配置 Secret**：仓库 → Settings → Secrets and variables → Actions → New repository secret
    - Name: `SERVERCHAN_KEY`
    - Value: 你的 SendKey
+
+> ⚠️ **2026-11-23 起停止外部推送**：`notify.channel: console` + 代码层硬关闭点（`notify.allow_external` 缺省为 false），结果只留档 `data/logs/`、不发送微信/邮件。若未来要恢复外发，需改回 channel 且显式 `allow_external: true`。上两行的 Server酱 Secret 配置仅存档、不再使用。
 
 推送完成后，到仓库 Actions 页面手动触发一次 workflow（Run workflow）验证链路。之后每个交易日自动运行：
 - 北京 09:32 开盘确认（virtual_only：虚拟买入照常记账，不推送指令）

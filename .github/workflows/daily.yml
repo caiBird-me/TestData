@@ -1,7 +1,7 @@
 name: 每日股票分析
 # 北京时间与UTC时差恒定8小时且不跨日错位（北京09:32 = 当日UTC 01:32）
 # 北京时间 19:10 收盘复盘（UTC 11:10）/ 09:32 开盘确认买入（UTC 01:32）/ 14:45 尾卖提醒（UTC 06:45）
-# SendKey 通过 GitHub Secrets 的 SERVERCHAN_KEY 注入，绝不写入任何随仓库提交的文件
+# 2026-11-23 起推送降级 console：结果只本地留档 data/logs/，不再发微信（见 config.yaml notify.channel）
 on:
   schedule:
     - cron: '10 11 * * 1-5'  # 北京 19:10 周一~周五。龙虎榜盘后约17:00-18:30才发布，
@@ -72,16 +72,12 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: 收盘复盘
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py evening
 
       - name: 低频虚拟盘（四账本）
         # 换战场后的主战场：ETF趋势/行业轮动/小市值虚拟账本
         # + S2情绪闸门ON影子对照账本，
         # 每晚补账（今日开盘价×滑点）+ 登记明晚信号 + 净值入账
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py lowfreq
 
       - name: 提交运行数据
@@ -94,19 +90,6 @@ jobs:
           # 冲突时显式中止并退出：让job红在rebase这一步，而不是含混的push被拒
           git pull --rebase origin develop || { git rebase --abort; exit 1; }
           git push
-
-      - name: 失败告警
-        # job内任一步红（含超时被杀）即微信告警。notify.send只活在main.py进程内，
-        # 测试/装依赖/push挂掉时进程根本没起来——2026-09-10起CI停摆两天无人知晓。
-        # curl不依赖pip，装依赖步挂掉时也能响；!success()连timeout被杀也覆盖
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
 
   morning:
     if: (github.event_name == 'schedule' && github.event.schedule == '32 1 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'morning')
@@ -127,8 +110,6 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: 竞价确认
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py morning
 
       - name: 提交运行数据
@@ -139,16 +120,6 @@ jobs:
           git diff --cached --quiet || git commit -m "data: morning $(date -u +%F)"
           git pull --rebase origin develop || { git rebase --abort; exit 1; }
           git push
-
-      - name: 失败告警
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
 
   afternoon:
     # 尾卖提醒（14:45）：只推送不改账，记账统一在15:10 evening（用收盘价）
@@ -170,19 +141,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: 尾盘提醒
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py afternoon
-
-      - name: 失败告警
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
 
   lowfreq:
     # 手动触发低频虚拟盘（正常由 evening job 每晚自动带跑）
@@ -204,8 +163,6 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: 低频虚拟盘
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py lowfreq
 
       - name: 提交运行数据
@@ -216,16 +173,6 @@ jobs:
           git diff --cached --quiet || git commit -m "data: lowfreq $(date -u +%F)"
           git pull --rebase origin develop || { git rebase --abort; exit 1; }
           git push
-
-      - name: 失败告警
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
 
   stats:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'stats'
@@ -243,19 +190,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 统计报告
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
         run: python src/main.py stats
-
-      - name: 失败告警
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
 
   backtest:
     # 全市场日K扫描（~5400只，新浪源单请求全历史，6并发约20-40分钟）
@@ -280,7 +215,6 @@ jobs:
         # inputs 经 ${{ }} 直接内插进 shell 会被拼进命令（script injection），
         # 统一走 env 中转——虽然只有协作者能触发，习惯上不留这个口子
         env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           # Python stdout块缓冲曾让60分钟运行的日志全被吞掉（杀进程时缓冲区丢弃）
           # ——排障时完全黑盒，强制行缓冲让日志实时可见
           PYTHONUNBUFFERED: 1
@@ -305,12 +239,4 @@ jobs:
           git pull --rebase origin develop || { git rebase --abort; exit 1; }
           git push
 
-      - name: 失败告警
-        if: ${{ cancelled() || failure() }}
-        env:
-          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-        run: |
-          curl -s -X POST "https://sctapi.ftqq.com/${SERVERCHAN_KEY}.send" \
-            --data-urlencode "title=❌ CI job ${{ github.job }} 失败" \
-            --data-urlencode "desp=[查看运行日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})" \
-            || true
+      

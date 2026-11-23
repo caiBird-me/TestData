@@ -62,6 +62,12 @@ def _archive(title, markdown):
 
 
 def _get_key(cfg):
+    """取 Server酱 Key。2026-11-23 起除非显式 opts-in，一律返回空——
+    用户要停止所有外部推送（微信/邮件/任何通知），此处是硬关闭点：
+    即使 config channel 被改回 serverchan 或环境残留 SERVERCHAN_KEY，
+    send() 因 key 为空退化为仅控制台+本地留档，绝不外发。"""
+    if not cfg.get("notify", {}).get("allow_external", False):
+        return ""
     key = (cfg.get("notify", {}).get("serverchan_key") or "").strip()
     if not key:
         key = os.environ.get("SERVERCHAN_KEY", "").strip()
@@ -70,7 +76,7 @@ def _get_key(cfg):
 
 def send(cfg, title, markdown):
     """按配置推送。channel: serverchan / console / both"""
-    channel = cfg.get("notify", {}).get("channel", "both")
+    channel = cfg.get("notify", {}).get("channel", "console")
     # Windows 控制台打印（替换编码避免乱码）
     try:
         sys.stdout.reconfigure(encoding="utf-8")
