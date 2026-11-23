@@ -3,15 +3,15 @@ name: 每日股票分析
 # 北京时间 19:10 收盘复盘（UTC 11:10）/ 09:32 开盘确认买入（UTC 01:32）/ 14:45 尾卖提醒（UTC 06:45）
 # 2026-11-23 起推送降级 console：结果只本地留档 data/logs/，不再发微信（见 config.yaml notify.channel）
 on:
-  schedule:
-    - cron: '10 11 * * 1-5'  # 北京 19:10 周一~周五。龙虎榜盘后约17:00-18:30才发布，
-                              #   15:10运行永远拿不到当日榜；19:10复盘含当日龙虎榜席位，
-                              #   且仍在次日开盘前，人工操作窗口不受影响
-    - cron: '32 1 * * 1-5'   # 北京 09:32 周一~周五。09:31分钟K已生成：成交可行性校验与
-                              #   滑点修正真正生效（09:27运行时分钟K不存在，校验恒跳过）；
-                              #   推送约09:33到达，人工09:35前下单仍在可操作窗口内
-    - cron: '45 6 * * 1-5'   # 北京 14:45 周一~周五。收盘前15分钟的尾卖提醒——
-                              #   T+1卖出指令在15:10收盘后推送则人工无法执行
+  # 2026-11-23 起：定时自动运行全部停用（维护期，先确认数据链路问题）。
+  # 需要时用手动触发（workflow_dispatch，job 可选 morning/evening/lowfreq 等）。
+  # 恢复自动运行：取消下面 schedule 块的注释。
+  # schedule:
+  #   - cron: '10 11 * * 1-5'  # 北京 19:10 周一~周五。龙虎榜盘后约17:00-18:30才发布，
+  #                             #   15:10运行永远拿不到当日榜；19:10复盘含当日龙虎榜席位，
+  #                             #   且仍在次日开盘前，人工操作窗口不受影响
+  #   - cron: '32 1 * * 1-5'   # 北京 09:32。09:31分钟K已生成：成交可行性校验生效
+  #   - cron: '45 6 * * 1-5'   # 北京 14:45 尾卖提醒
   workflow_dispatch:          # 支持手动触发（选 morning/evening/afternoon/lowfreq/backtest）
     inputs:
       job:
@@ -54,7 +54,7 @@ jobs:
   # 在同一run内并发push自相撞（2026-09-08 06:08 实发：morning 06:08:22推上去，
   # evening 06:09:13被fetch first拒绝，整run标红）
   evening:
-    if: (github.event_name == 'schedule' && github.event.schedule == '10 11 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'evening')
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'evening'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -92,7 +92,7 @@ jobs:
           git push
 
   morning:
-    if: (github.event_name == 'schedule' && github.event.schedule == '32 1 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'morning')
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'morning'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -123,7 +123,7 @@ jobs:
 
   afternoon:
     # 尾卖提醒（14:45）：只推送不改账，记账统一在15:10 evening（用收盘价）
-    if: (github.event_name == 'schedule' && github.event.schedule == '45 6 * * 1-5') || (github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'afternoon')
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.job == 'afternoon'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
