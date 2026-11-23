@@ -116,13 +116,37 @@ def fetch_etf_bars(code, start_date, end_date):
 
 
 def probe_etf_source():
-    """源健康探测：3只代表性ETF全成功才可用（沿用 backtest.probe_source 模式）。"""
+    """源健康探测：腾讯源3只代表性ETF全成功才可用（沿用 backtest.probe_source 模式）。
+    腾讯源不可达时，回退检查 akshare 新浪源——2026-11-23 起东财/腾讯链路
+    在部分网络环境被封锁，而实测新浪源可通。返回 True 表示任一源可用。"""
     end = now_cn().strftime("%Y-%m-%d")
     for code in ("510300", "159915", "512690"):
         rows = fetch_etf_segment(etf_symbol(code), end, count=10)
         if not rows:
-            return False
+            # 腾讯失败 → 试新浪
+            rows_sina = _fetch_etf_sina(code)
+            if not rows_sina:
+                return False
     return True
+
+
+def _fetch_etf_sina(code):
+    """akshare 新浪 ETF 日K兜底：返回 {date,open,close,high,low} 列表或 []。
+    与 fetch_etf_bars 同契约（无复权；新浪ETF个别无复权价，与腾讯前复权
+    在绝对价格上有差异——仅作兜底，正常路径仍走腾讯前复权）。"""
+    ds_ak = ds._ak()
+    if ds_ak is None:
+        return []
+    sym = etf_symbol(code)
+    try:
+        df = ds_ak.fund_etf_hist_sina(symbol=sym)
+        if df is None or len(df) == 0:
+            return []
+        return ds._sina_bars_to_contract(df)
+    except Exception as e:
+        print(f"[lowfreq-bt] akshare新浪ETF兜底失败 {code}: "
+              f"{type(e).__name__} {str(e)[:80]}")
+        return []
 
 
 def load_etf_bars(universe, start_date, end_date):
@@ -134,28 +158,39 @@ def load_etf_bars(universe, start_date, end_date):
     cached_codes_today()  # 清理过期缓存（命中判定由read的起点校验决定）
     todo = []
     for code in universe:
-        bars = read_kline_cache(code, start_date)
+        # 缓存强制 source="tencent"：新浪兜底存的是原始价，混入腾讯前复权
+        # 跨标的动量比较会错（除权日砸动量，低估高股息ETF）——只命中腾讯源
+        bars = read_kline_cache(code, start_date, source="tencent")
         if bars:
             bars_by_code[code] = bars
         else:
             todo.append(code)
     if todo:
-        if not probe_etf_source():
-            raise RuntimeError("腾讯qfq ETF数据源不可用，中止回测（快速失败）")
+        tencent_ok = probe_etf_source()
+        if not tencent_ok:
+            print("[lowfreq-bt] ⚠️ 腾讯qfq数据源不可用，改用 akshare 新浪源兜底"
+                  "（无前复权，绝对价格与腾讯有偏差）", flush=True)
         with ThreadPoolExecutor(max_workers=4) as ex:
             futs = {ex.submit(fetch_etf_bars, c, start_date, end_date): c
                     for c in todo}
             for fut in as_completed(futs):
                 code = futs[fut]
+                source = "tencent"
                 bars = fut.result()
+                if not bars and not tencent_ok:
+                    # 腾讯失败且源头探测不过 → 新浪兜底（单代码重试）
+                    bars = _fetch_etf_sina(code)
+                    source = "sina"
+                    if bars and start_date is not None:
+                        bars = [b for b in bars if b["date"] >= start_date]
                 if bars:
                     # 拉回样本仍可能晚于起点（ETF上市晚/腾讯分页截断）：
                     # 显式告警，静默短样本会伪装成全程（MA/mom预热不足）
-                    if bars[0]["date"][:10] > start_date:
+                    if bars and bars[0]["date"][:10] > start_date:
                         print(f"[lowfreq-bt] ⚠️ {code} {ETF_NAMES.get(code, '')} "
                               f"K线起点 {bars[0]['date'][:10]} 晚于 {start_date}"
                               f"——样本截断，MA/动量预热不足", flush=True)
-                    save_kline_cache(code, bars)
+                    save_kline_cache(code, bars, source=source)
                     bars_by_code[code] = bars
                 else:
                     print(f"[lowfreq-bt] {code} {ETF_NAMES.get(code, '')} "

@@ -246,6 +246,51 @@ def _f(v):
         return 0.0
 
 
+# ---------- akshare 懒导入 + 新浪源格式转换 ----------
+# 2026-11-23 起作为东财源失败的降级兜底（实测 push2/push2his 在部分网络
+# 环境被封锁，而 akshare 的 ETF/指数/交易日历可走新浪源取到数据）。
+# 懒导入：只有真正降级时才 import（本机 CI 正常走东财时零开销）。
+def _ak():
+    """懒加载 akshare。失败返回 None（调用方按"无兜底源"处理，不打爆）。"""
+    try:
+        import akshare as ak
+        return ak
+    except ImportError:
+        print("[datasource] ⚠️ akshare 未安装，新浪源降级不可用")
+        return None
+
+
+def _dstr(d):
+    """datetime/date/pd.Timestamp → 'YYYY-MM-DD'；已是字符串则原样。"""
+    if hasattr(d, "strftime"):
+        return d.strftime("%Y-%m-%d")
+    return str(d)[:10]
+
+
+def _sina_bars_to_contract(df):
+    """akshare 新浪K线DataFrame → 项目K线契约 [{date,open,close,high,low}]。
+    新浪列: date/open/high/low/close/volume（date 为 datetime.date）。
+    转为与 fetch_kline 一致的输出（date 字符串、5字段），供消费方透明替换。
+    守卫：跳过 NaN/有限性/非正价行——除权停牌日个别列可能 NaN，静默混入
+    会让下游动量/均线算成 nan（rank 排序错乱或崩整个 run，均不可接受）。"""
+    import math
+    bars = []
+    for _, r in df.iterrows():
+        try:
+            d = _dstr(r["date"])
+            o, h, l, c = (float(r["open"]), float(r["high"]),
+                          float(r["low"]), float(r["close"]))
+            # 任一项非有限数或价格可疑(≤0)即整根跳过（保守，不含异常bar）
+            if not all(math.isfinite(v) and v > 0 for v in (o, h, l, c)):
+                continue
+            if not d or d == "nan":
+                continue
+            bars.append({"date": d, "open": o, "high": h, "low": l, "close": c})
+        except (KeyError, TypeError, ValueError):
+            continue
+    return bars
+
+
 def fetch_kline(code, days=120, klt=101):
     """K线（前复权）。klt=101 日K / klt=1 分钟K。
 
@@ -281,7 +326,53 @@ def fetch_kline(code, days=120, klt=101):
         m = fetch_kline(code, days * 241, klt=1)
         if m:
             return _aggregate_daily(m)
+
+    # 东财全链路失败 → akshare 新浪源兜底（ETF/指数/个股，仅日K）。
+    # 新浪无秒级分钟K，分钟K（klt=1）不兜底——调用方自行降级。
+    if klt == 101:
+        return _fetch_kline_sina_fallback(code, days)
     return []
+
+
+def _symbol_of(code):
+    """6位代码 → 新浪 symbol（sh/sz/bj 前缀）。50/51/58开头的基金、股票，
+    及指数沿用规则。"""
+    c = str(code).zfill(6)
+    if c[0] == "6" or c[0] == "5" or c[0] == "9":
+        return f"sh{c}"
+    if c[0] in ("0", "1", "2", "3"):
+        return f"sz{c}"
+    return None
+
+
+def _fetch_kline_sina_fallback(code, days):
+    """东财日K失败时用 akshare 新浪源重拉。股票/ETF/指数均可（新浪有全市场
+    日K）。返回与 fetch_kline 同契约的 bars，失败返回 []。
+    实测坑：新浪 ETF 用 fund_etf_hist_sina（'sh510300'）、个股用
+    stock_zh_a_daily（'sz000930'）——不同函数，先按代码类型分发。
+    日K数据是无复权原始价（新浪源东财前复权口径有细微差异，看涨跌幅ok、
+    看绝对价格有偏差——只在东财不可用时兜底，正常路径不受影响）。"""
+    ak = _ak()
+    if ak is None:
+        return []
+    sym = _symbol_of(code)
+    if not sym:
+        return []
+    try:
+        # ETF只有沪5开头/深1开头（与 etf.etf_symbol 同判定）；其余（股票0/3/6、
+        # 深B 2开头）走股票日K——2开头若误入 fund_etf_hist_sina 会拉错
+        if code[0] in ("5", "1"):
+            df = ak.fund_etf_hist_sina(symbol=sym)
+        else:
+            df = ak.stock_zh_a_daily(symbol=sym, adjust="qfq")
+        if df is None or len(df) == 0:
+            return []
+        bars = _sina_bars_to_contract(df)
+        # 只保留最近 days 根（新浪返回全历史）
+        return bars[-days:] if days > 0 else bars
+    except Exception as e:
+        print(f"[datasource] akshare新浪降级失败 {code}: {type(e).__name__} {str(e)[:80]}")
+        return []
 
 
 def _aggregate_daily(minute_bars):
@@ -733,14 +824,29 @@ def _index_recent_dates(n=5):
 
 
 def get_last_trade_date():
-    """用沪深300指数日K推断最近交易日，返回 YYYYMMDD 字符串；失败返回 None。
+    """最近一个已收盘交易日，返回 YYYYMMDD 字符串；失败返回 None。
 
-    拉不到时返回"今天"是 fail-open：假日接口超时会把假日当交易日照跑、
-    旧价入账（2026-09审计发现）。调用方对 None 必须 fail-loud。"""
+    主源：沪深300指数日K最后一根（收盘后含当日）。拉不到时返回 None 是
+    fail-loud——调用方（evening/lowfreq）对 None 必须 raise，不能拿"今天"
+    当默认（假日接口超时会把假日当交易日照跑旧价入账，2026-09审计）。
+
+    兜底源（2026-11-23 起，东财 push2his 封锁时救链路）：akshare 新浪
+    交易日历。时态语义必须与东财分支一致——不能返回"昨天"就把"交易日"
+    静默当假日跳过（那样账本冻结、真空洞覆盖下跌日时纸面偏乐观）。
+    正确语义：今天若是交易日 → 今天（晚间19:10已收盘）；今天非交易日 →
+    昨日交易日。新浪日历含未来排期，用"今天是否恰在日历中"判断。"""
     dates = _index_recent_dates()
     if dates:
         return dates[-1]
-    return None
+
+    ak_dates = _sina_trade_dates()
+    if not ak_dates:
+        return None
+    today = now_cn().strftime("%Y-%m-%d")
+    if today in ak_dates:
+        return today.replace("-", "")        # 今天是交易日 → 今天
+    past = [d for d in ak_dates if d < today]
+    return past[-1].replace("-", "") if past else None
 
 
 def get_prev_trade_date():
@@ -751,7 +857,38 @@ def get_prev_trade_date():
     dates = _index_recent_dates()
     if len(dates) >= 2:
         return dates[-2]
+    # 指数日K兜底（同上）：语义 = "最近已收盘交易日"再往前一格。
+    ak_dates = _sina_trade_dates()
+    if not ak_dates:
+        return None
+    today = now_cn().strftime("%Y-%m-%d")
+    last = today if today in ak_dates else (
+        [d for d in ak_dates if d < today] or [None])[-1]
+    if last is None:
+        return None
+    idx = ak_dates.index(last)
+    if idx >= 1:
+        return ak_dates[idx - 1].replace("-", "")  # last 的前一个交易日
     return None
+
+
+def _sina_trade_dates():
+    """akshare 新浪交易日历（全量，含未来排期）。返回升序 'YYYY-MM-DD' 列表；
+    失败返回 []。独立数据源（非东财推断），东财不可用时是本函数备援。
+
+    ⚠️ 调用方不能用它直接当"最近已收盘交易日"——它是全年预排含未来。
+    由 get_last_trade_date 做时态语义决策（今天是否交易日 → 返回今天或昨日）。"""
+    ak = _ak()
+    if ak is None:
+        return []
+    try:
+        df = ak.tool_trade_date_hist_sina()
+        if df is None or len(df) == 0:
+            return []
+        return [d for d in (_dstr(x) for x in df["trade_date"]) if d]
+    except Exception as e:
+        print(f"[datasource] akshare交易日历降级失败: {type(e).__name__} {str(e)[:80]}")
+        return []
 
 
 # ---------- 每日归档（用于自算连板数） ----------

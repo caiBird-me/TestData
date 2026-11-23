@@ -313,28 +313,34 @@ class _CircuitBreaker:
 # ---------- K线磁盘缓存（当日有效，断点续传） ----------
 # 公开命名：backtest_lowfreq 复用同一缓存目录（ETF代码51/15开头与股票无碰撞）
 
-def save_kline_cache(code, bars):
+def save_kline_cache(code, bars, source=None):
+    """source: 数据源 tag（'tencent'/'sina'/'em' 等）。2026-11-23 起新浪源
+    是原始价、东风/腾讯是前复权——同一代码两种口径不能混写进同一缓存，
+    否则同日内 lowfreq 命中新浪原始价会破坏跨标的动量比较。旧缓存无 source
+    字段按"不区分源"兼容读（老数据本来就只有一条来源路径）。"""
     try:
         KLINE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-        (KLINE_CACHE_DIR / f"{code}.json").write_text(json.dumps(
-            {"fetched": now_cn().strftime("%Y%m%d"), "bars": bars}), encoding="utf-8")
+        (KLINE_CACHE_DIR / f"{code}.json").write_text(json.dumps({
+            "fetched": now_cn().strftime("%Y%m%d"), "bars": bars,
+            "source": source or "tencent",
+        }, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass  # 缓存写失败不影响回测本身
 
 
-def read_kline_cache(code, need_start=None):
+def read_kline_cache(code, need_start=None, source=None):
     """读取单只股票的当日缓存，失败返回 None。
 
     need_start：要求的样本起点（YYYY-MM-DD）——缓存最早一根必须不晚于它。
-    当日缓存可能只覆盖近期（如 lowfreq 每晚只拉约500自然日），命中短缓存
-    会让回测静默截断成短样本、报告仍标全程，唯一线索是 console 一行
-    "640 个交易日"（2026-09审计实发：diag_boundary.py 即其现场证据）。
-    不满足覆盖起点视为未命中，重拉全量。
+    source：如给定，要求缓存的数据源与之匹配（防新浪原始价污染腾讯前复权
+    口径的比较）；无 source 字段的旧缓存视为不匹配并重拉。
     """
     try:
         js = json.loads((KLINE_CACHE_DIR / f"{code}.json").read_text(encoding="utf-8"))
         if js.get("fetched") == now_cn().strftime("%Y%m%d") and js.get("bars"):
             if need_start is None or js["bars"][0]["date"][:10] <= need_start:
+                if source is not None and js.get("source", "tencent") != source:
+                    return None  # 数据源不匹配，视作未命中（防口径混用）
                 return js["bars"]
     except (ValueError, OSError):
         pass
