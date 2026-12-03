@@ -1,0 +1,1943 @@
+{
+ "date": "20261203",
+ "limit_up": [
+  {
+   "code": "920304",
+   "name": "迪尔化工",
+   "pct": 29.9,
+   "price": 10.08,
+   "board": "化学原料",
+   "turnover": 8.94
+  },
+  {
+   "code": "300641",
+   "name": "正丹股份",
+   "pct": 20.04,
+   "price": 13.42,
+   "board": "化学制品",
+   "turnover": 3.65
+  },
+  {
+   "code": "688171",
+   "name": "纬德信息",
+   "pct": 20.02,
+   "price": 25.06,
+   "board": "软件开发",
+   "turnover": 7.65
+  },
+  {
+   "code": "300520",
+   "name": "科大国创",
+   "pct": 20.01,
+   "price": 25.79,
+   "board": "软件开发",
+   "turnover": 18.03
+  },
+  {
+   "code": "688489",
+   "name": "三未信安",
+   "pct": 20.0,
+   "price": 41.34,
+   "board": "计算机设备",
+   "turnover": 12.38
+  },
+  {
+   "code": "688146",
+   "name": "中船特气",
+   "pct": 20.0,
+   "price": 179.76,
+   "board": "半导体",
+   "turnover": 4.81
+  },
+  {
+   "code": "688030",
+   "name": "山石网科",
+   "pct": 20.0,
+   "price": 20.4,
+   "board": "软件开发",
+   "turnover": 15.89
+  },
+  {
+   "code": "301518",
+   "name": "长华化学",
+   "pct": 20.0,
+   "price": 22.44,
+   "board": "化学制品",
+   "turnover": 12.36
+  },
+  {
+   "code": "301311",
+   "name": "昆船智能",
+   "pct": 20.0,
+   "price": 18.48,
+   "board": "通用设备",
+   "turnover": 10.53
+  },
+  {
+   "code": "688027",
+   "name": "国盾量子",
+   "pct": 20.0,
+   "price": 413.06,
+   "board": "通信设备",
+   "turnover": 8.3
+  },
+  {
+   "code": "301208",
+   "name": "中亦科技",
+   "pct": 19.99,
+   "price": 32.11,
+   "board": "IT服务Ⅱ",
+   "turnover": 12.77
+  },
+  {
+   "code": "301153",
+   "name": "中科江南",
+   "pct": 19.99,
+   "price": 20.71,
+   "board": "软件开发",
+   "turnover": 9.21
+  },
+  {
+   "code": "688651",
+   "name": "盛邦安全",
+   "pct": 19.98,
+   "price": 25.04,
+   "board": "软件开发",
+   "turnover": 19.34
+  },
+  {
+   "code": "301212",
+   "name": "联盛化学",
+   "pct": 19.98,
+   "price": 22.58,
+   "board": "化学制品",
+   "turnover": 2.34
+  },
+  {
+   "code": "000488",
+   "name": "ST晨鸣",
+   "pct": 10.26,
+   "price": 1.72,
+   "board": "造纸",
+   "turnover": 1.29
+  },
+  {
+   "code": "000903",
+   "name": "ST云动",
+   "pct": 10.14,
+   "price": 1.63,
+   "board": "汽车零部件",
+   "turnover": 0.74
+  },
+  {
+   "code": "600212",
+   "name": "绿能慧充",
+   "pct": 10.1,
+   "price": 4.25,
+   "board": "其他电源设备Ⅱ",
+   "turnover": 1.26
+  },
+  {
+   "code": "002274",
+   "name": "华昌化工",
+   "pct": 10.09,
+   "price": 4.91,
+   "board": "化学原料",
+   "turnover": 5.22
+  },
+  {
+   "code": "000788",
+   "name": "北大医药",
+   "pct": 10.09,
+   "price": 5.13,
+   "board": "化学制药",
+   "turnover": 5.81
+  },
+  {
+   "code": "000564",
+   "name": "供销大集",
+   "pct": 10.08,
+   "price": 1.42,
+   "board": "一般零售",
+   "turnover": 4.01
+  },
+  {
+   "code": "000691",
+   "name": "亚太实业",
+   "pct": 10.07,
+   "price": 6.67,
+   "board": "化学原料",
+   "turnover": 4.92
+  },
+  {
+   "code": "002383",
+   "name": "合众思壮",
+   "pct": 10.06,
+   "price": 6.78,
+   "board": "军工电子Ⅱ",
+   "turnover": 2.08
+  },
+  {
+   "code": "002226",
+   "name": "江南化工",
+   "pct": 10.06,
+   "price": 6.78,
+   "board": "化学制品",
+   "turnover": 0.61
+  },
+  {
+   "code": "000536",
+   "name": "华映科技",
+   "pct": 10.06,
+   "price": 3.61,
+   "board": "光学光电子",
+   "turnover": 3.01
+  },
+  {
+   "code": "002096",
+   "name": "易普力",
+   "pct": 10.06,
+   "price": 9.41,
+   "board": "化学制品",
+   "turnover": 0.65
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "pct": 10.05,
+   "price": 10.73,
+   "board": "IT服务Ⅱ",
+   "turnover": 4.25
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "pct": 10.04,
+   "price": 12.6,
+   "board": "IT服务Ⅱ",
+   "turnover": 15.67
+  },
+  {
+   "code": "002549",
+   "name": "凯美特气",
+   "pct": 10.04,
+   "price": 12.6,
+   "board": "化学制品",
+   "turnover": 10.31
+  },
+  {
+   "code": "000525",
+   "name": "红太阳",
+   "pct": 10.04,
+   "price": 5.7,
+   "board": "农化制品",
+   "turnover": 13.82
+  },
+  {
+   "code": "600722",
+   "name": "金牛化工",
+   "pct": 10.03,
+   "price": 15.79,
+   "board": "化学原料",
+   "turnover": 15.56
+  },
+  {
+   "code": "002634",
+   "name": "*ST棒杰",
+   "pct": 10.03,
+   "price": 3.29,
+   "board": "服装家纺",
+   "turnover": 0.54
+  },
+  {
+   "code": "603029",
+   "name": "天鹅股份",
+   "pct": 10.03,
+   "price": 16.56,
+   "board": "专用设备",
+   "turnover": 7.24
+  },
+  {
+   "code": "003002",
+   "name": "壶化股份",
+   "pct": 10.03,
+   "price": 14.04,
+   "board": "化学制品",
+   "turnover": 10.78
+  },
+  {
+   "code": "603227",
+   "name": "雪峰科技",
+   "pct": 10.03,
+   "price": 7.13,
+   "board": "化学制品",
+   "turnover": 2.34
+  },
+  {
+   "code": "600560",
+   "name": "金自天正",
+   "pct": 10.03,
+   "price": 11.08,
+   "board": "专用设备",
+   "turnover": 2.36
+  },
+  {
+   "code": "002915",
+   "name": "中欣氟材",
+   "pct": 10.03,
+   "price": 14.92,
+   "board": "化学制品",
+   "turnover": 8.04
+  },
+  {
+   "code": "002783",
+   "name": "凯龙股份",
+   "pct": 10.03,
+   "price": 7.46,
+   "board": "化学制品",
+   "turnover": 4.48
+  },
+  {
+   "code": "002093",
+   "name": "国脉科技",
+   "pct": 10.03,
+   "price": 7.46,
+   "board": "教育",
+   "turnover": 3.46
+  },
+  {
+   "code": "003017",
+   "name": "大洋生物",
+   "pct": 10.02,
+   "price": 20.31,
+   "board": "化学原料",
+   "turnover": 8.87
+  },
+  {
+   "code": "002268",
+   "name": "电科网安",
+   "pct": 10.02,
+   "price": 15.37,
+   "board": "计算机设备",
+   "turnover": 4.21
+  },
+  {
+   "code": "002909",
+   "name": "集泰股份",
+   "pct": 10.02,
+   "price": 5.82,
+   "board": "化学制品",
+   "turnover": 4.48
+  },
+  {
+   "code": "603583",
+   "name": "捷昌驱动",
+   "pct": 10.02,
+   "price": 30.64,
+   "board": "自动化设备",
+   "turnover": 6.34
+  },
+  {
+   "code": "001358",
+   "name": "兴欣新材",
+   "pct": 10.02,
+   "price": 33.06,
+   "board": "化学制品",
+   "turnover": 27.44
+  },
+  {
+   "code": "002037",
+   "name": "保利联合",
+   "pct": 10.01,
+   "price": 8.24,
+   "board": "化学制品",
+   "turnover": 1.16
+  },
+  {
+   "code": "001255",
+   "name": "博菲电气",
+   "pct": 10.01,
+   "price": 23.19,
+   "board": "塑料",
+   "turnover": 2.57
+  },
+  {
+   "code": "002407",
+   "name": "多氟多",
+   "pct": 10.01,
+   "price": 23.74,
+   "board": "化学制品",
+   "turnover": 11.4
+  },
+  {
+   "code": "605289",
+   "name": "罗曼股份",
+   "pct": 10.01,
+   "price": 60.56,
+   "board": "专业工程",
+   "turnover": 0.62
+  },
+  {
+   "code": "605198",
+   "name": "安德利",
+   "pct": 10.01,
+   "price": 48.15,
+   "board": "农产品加工",
+   "turnover": 0.6
+  },
+  {
+   "code": "001223",
+   "name": "欧克科技",
+   "pct": 10.01,
+   "price": 33.53,
+   "board": "自动化设备",
+   "turnover": 4.34
+  },
+  {
+   "code": "603206",
+   "name": "嘉环科技",
+   "pct": 10.01,
+   "price": 18.47,
+   "board": "通信服务",
+   "turnover": 1.34
+  },
+  {
+   "code": "002971",
+   "name": "和远气体",
+   "pct": 10.01,
+   "price": 37.27,
+   "board": "化学制品",
+   "turnover": 10.39
+  },
+  {
+   "code": "002246",
+   "name": "北化股份",
+   "pct": 10.0,
+   "price": 24.74,
+   "board": "化学制品",
+   "turnover": 0.56
+  },
+  {
+   "code": "003007",
+   "name": "直真科技",
+   "pct": 10.0,
+   "price": 40.7,
+   "board": "软件开发",
+   "turnover": 20.73
+  },
+  {
+   "code": "002131",
+   "name": "利欧股份",
+   "pct": 10.0,
+   "price": 4.4,
+   "board": "通用设备",
+   "turnover": 10.22
+  },
+  {
+   "code": "002069",
+   "name": "獐子岛",
+   "pct": 10.0,
+   "price": 3.74,
+   "board": "渔业",
+   "turnover": 7.27
+  },
+  {
+   "code": "002058",
+   "name": "紫竹高科",
+   "pct": 10.0,
+   "price": 21.45,
+   "board": "电池",
+   "turnover": 8.11
+  },
+  {
+   "code": "002046",
+   "name": "国机精工",
+   "pct": 10.0,
+   "price": 38.94,
+   "board": "通用设备",
+   "turnover": 2.47
+  },
+  {
+   "code": "000668",
+   "name": "荣丰控股",
+   "pct": 10.0,
+   "price": 14.08,
+   "board": "房地产开发",
+   "turnover": 2.05
+  },
+  {
+   "code": "603823",
+   "name": "百合花",
+   "pct": 10.0,
+   "price": 33.12,
+   "board": "化学制品",
+   "turnover": 7.67
+  },
+  {
+   "code": "603232",
+   "name": "格尔软件",
+   "pct": 9.99,
+   "price": 17.61,
+   "board": "软件开发",
+   "turnover": 4.93
+  },
+  {
+   "code": "600378",
+   "name": "昊华科技",
+   "pct": 9.99,
+   "price": 35.22,
+   "board": "化学制品",
+   "turnover": 0.82
+  },
+  {
+   "code": "000062",
+   "name": "深圳华强",
+   "pct": 9.99,
+   "price": 26.09,
+   "board": "其他电子Ⅱ",
+   "turnover": 12.65
+  },
+  {
+   "code": "603738",
+   "name": "泰晶科技",
+   "pct": 9.99,
+   "price": 25.98,
+   "board": "元件",
+   "turnover": 4.13
+  },
+  {
+   "code": "002104",
+   "name": "恒宝股份",
+   "pct": 9.99,
+   "price": 9.47,
+   "board": "通信设备",
+   "turnover": 8.62
+  },
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "pct": 9.99,
+   "price": 22.36,
+   "board": "IT服务Ⅱ",
+   "turnover": 18.17
+  },
+  {
+   "code": "002065",
+   "name": "东华软件",
+   "pct": 9.99,
+   "price": 7.38,
+   "board": "IT服务Ⅱ",
+   "turnover": 2.89
+  },
+  {
+   "code": "001308",
+   "name": "康冠科技",
+   "pct": 9.98,
+   "price": 21.59,
+   "board": "光学光电子",
+   "turnover": 2.32
+  },
+  {
+   "code": "003040",
+   "name": "楚天龙",
+   "pct": 9.98,
+   "price": 13.66,
+   "board": "通信设备",
+   "turnover": 19.32
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "pct": 9.98,
+   "price": 20.49,
+   "board": "软件开发",
+   "turnover": 19.45
+  },
+  {
+   "code": "002265",
+   "name": "建设工业",
+   "pct": 9.98,
+   "price": 23.91,
+   "board": "汽车零部件",
+   "turnover": 5.97
+  },
+  {
+   "code": "001322",
+   "name": "箭牌家居",
+   "pct": 9.98,
+   "price": 5.95,
+   "board": "家居用品",
+   "turnover": 0.42
+  },
+  {
+   "code": "002767",
+   "name": "先锋电子",
+   "pct": 9.98,
+   "price": 16.42,
+   "board": "通用设备",
+   "turnover": 9.25
+  },
+  {
+   "code": "600745",
+   "name": "*ST闻泰",
+   "pct": 9.98,
+   "price": 10.91,
+   "board": "半导体",
+   "turnover": 4.81
+  },
+  {
+   "code": "600328",
+   "name": "中盐化工",
+   "pct": 9.98,
+   "price": 5.4,
+   "board": "化学原料",
+   "turnover": 3.67
+  },
+  {
+   "code": "603977",
+   "name": "国泰集团",
+   "pct": 9.98,
+   "price": 10.36,
+   "board": "化学制品",
+   "turnover": 6.14
+  },
+  {
+   "code": "603169",
+   "name": "兰石重装",
+   "pct": 9.98,
+   "price": 5.18,
+   "board": "专用设备",
+   "turnover": 1.27
+  },
+  {
+   "code": "002017",
+   "name": "东信和平",
+   "pct": 9.97,
+   "price": 13.01,
+   "board": "通信设备",
+   "turnover": 6.42
+  },
+  {
+   "code": "003042",
+   "name": "中农联合",
+   "pct": 9.97,
+   "price": 12.68,
+   "board": "农化制品",
+   "turnover": 6.98
+  },
+  {
+   "code": "600198",
+   "name": "大唐电信",
+   "pct": 9.97,
+   "price": 7.28,
+   "board": "通信设备",
+   "turnover": 5.31
+  },
+  {
+   "code": "002232",
+   "name": "启明信息",
+   "pct": 9.97,
+   "price": 14.23,
+   "board": "IT服务Ⅱ",
+   "turnover": 2.82
+  },
+  {
+   "code": "002388",
+   "name": "新亚制程",
+   "pct": 9.96,
+   "price": 6.18,
+   "board": "其他电子Ⅱ",
+   "turnover": 25.21
+  },
+  {
+   "code": "002152",
+   "name": "广电运通",
+   "pct": 9.96,
+   "price": 9.94,
+   "board": "计算机设备",
+   "turnover": 5.01
+  },
+  {
+   "code": "002809",
+   "name": "红墙股份",
+   "pct": 9.95,
+   "price": 7.18,
+   "board": "化学制品",
+   "turnover": 15.73
+  },
+  {
+   "code": "601678",
+   "name": "滨化股份",
+   "pct": 9.95,
+   "price": 4.64,
+   "board": "化学原料",
+   "turnover": 5.71
+  },
+  {
+   "code": "002054",
+   "name": "德美化工",
+   "pct": 9.95,
+   "price": 6.74,
+   "board": "化学制品",
+   "turnover": 8.82
+  },
+  {
+   "code": "600579",
+   "name": "中化装备",
+   "pct": 9.94,
+   "price": 6.86,
+   "board": "专用设备",
+   "turnover": 3.24
+  },
+  {
+   "code": "600470",
+   "name": "六国化工",
+   "pct": 9.93,
+   "price": 4.76,
+   "board": "农化制品",
+   "turnover": 5.04
+  },
+  {
+   "code": "600500",
+   "name": "中化国际",
+   "pct": 9.92,
+   "price": 4.32,
+   "board": "化学制品",
+   "turnover": 1.1
+  },
+  {
+   "code": "600810",
+   "name": "神马股份",
+   "pct": 9.91,
+   "price": 4.99,
+   "board": "化学纤维",
+   "turnover": 1.8
+  },
+  {
+   "code": "002316",
+   "name": "亚联发展",
+   "pct": 9.9,
+   "price": 4.22,
+   "board": "综合Ⅱ",
+   "turnover": 16.53
+  },
+  {
+   "code": "000545",
+   "name": "金浦钛业",
+   "pct": 9.89,
+   "price": 2.0,
+   "board": "化学原料",
+   "turnover": 8.72
+  },
+  {
+   "code": "002076",
+   "name": "星光股份",
+   "pct": 9.86,
+   "price": 2.34,
+   "board": "照明设备Ⅱ",
+   "turnover": 29.95
+  }
+ ],
+ "top": [
+  {
+   "code": "920304",
+   "name": "迪尔化工",
+   "pct": 29.9,
+   "board": "化学原料",
+   "turnover": 8.94,
+   "vol_ratio": 3.49,
+   "main_inflow": 50485616.0,
+   "price": 10.08,
+   "high": 10.08,
+   "pre_close": 7.76
+  },
+  {
+   "code": "920319",
+   "name": "N天广实",
+   "pct": 29.33,
+   "board": "生物制品",
+   "turnover": 59.79,
+   "vol_ratio": 0.0,
+   "main_inflow": 2847022.0,
+   "price": 71.97,
+   "high": 90.0,
+   "pre_close": 55.65
+  },
+  {
+   "code": "300641",
+   "name": "正丹股份",
+   "pct": 20.04,
+   "board": "化学制品",
+   "turnover": 3.65,
+   "vol_ratio": 4.16,
+   "main_inflow": 77544912.0,
+   "price": 13.42,
+   "high": 13.42,
+   "pre_close": 11.18
+  },
+  {
+   "code": "688171",
+   "name": "纬德信息",
+   "pct": 20.02,
+   "board": "软件开发",
+   "turnover": 7.65,
+   "vol_ratio": 2.38,
+   "main_inflow": 13298420.0,
+   "price": 25.06,
+   "high": 25.06,
+   "pre_close": 20.88
+  },
+  {
+   "code": "300520",
+   "name": "科大国创",
+   "pct": 20.01,
+   "board": "软件开发",
+   "turnover": 18.03,
+   "vol_ratio": 3.6,
+   "main_inflow": 338596799.0,
+   "price": 25.79,
+   "high": 25.79,
+   "pre_close": 21.49
+  },
+  {
+   "code": "688489",
+   "name": "三未信安",
+   "pct": 20.0,
+   "board": "计算机设备",
+   "turnover": 12.38,
+   "vol_ratio": 1.82,
+   "main_inflow": 46478760.0,
+   "price": 41.34,
+   "high": 41.34,
+   "pre_close": 34.45
+  },
+  {
+   "code": "688146",
+   "name": "中船特气",
+   "pct": 20.0,
+   "board": "半导体",
+   "turnover": 4.81,
+   "vol_ratio": 1.55,
+   "main_inflow": 547344208.0,
+   "price": 179.76,
+   "high": 179.76,
+   "pre_close": 149.8
+  },
+  {
+   "code": "688030",
+   "name": "山石网科",
+   "pct": 20.0,
+   "board": "软件开发",
+   "turnover": 15.89,
+   "vol_ratio": 4.16,
+   "main_inflow": 16291902.0,
+   "price": 20.4,
+   "high": 20.4,
+   "pre_close": 17.0
+  },
+  {
+   "code": "301518",
+   "name": "长华化学",
+   "pct": 20.0,
+   "board": "化学制品",
+   "turnover": 12.36,
+   "vol_ratio": 4.53,
+   "main_inflow": 28615133.0,
+   "price": 22.44,
+   "high": 22.44,
+   "pre_close": 18.7
+  },
+  {
+   "code": "301311",
+   "name": "昆船智能",
+   "pct": 20.0,
+   "board": "通用设备",
+   "turnover": 10.53,
+   "vol_ratio": 2.17,
+   "main_inflow": 52527228.0,
+   "price": 18.48,
+   "high": 18.48,
+   "pre_close": 15.4
+  },
+  {
+   "code": "688027",
+   "name": "国盾量子",
+   "pct": 20.0,
+   "board": "通信设备",
+   "turnover": 8.3,
+   "vol_ratio": 2.13,
+   "main_inflow": 389551344.0,
+   "price": 413.06,
+   "high": 413.06,
+   "pre_close": 344.22
+  },
+  {
+   "code": "301208",
+   "name": "中亦科技",
+   "pct": 19.99,
+   "board": "IT服务Ⅱ",
+   "turnover": 12.77,
+   "vol_ratio": 2.42,
+   "main_inflow": 67254037.0,
+   "price": 32.11,
+   "high": 32.11,
+   "pre_close": 26.76
+  },
+  {
+   "code": "301153",
+   "name": "中科江南",
+   "pct": 19.99,
+   "board": "软件开发",
+   "turnover": 9.21,
+   "vol_ratio": 3.46,
+   "main_inflow": 77430402.0,
+   "price": 20.71,
+   "high": 20.71,
+   "pre_close": 17.26
+  },
+  {
+   "code": "688651",
+   "name": "盛邦安全",
+   "pct": 19.98,
+   "board": "软件开发",
+   "turnover": 19.34,
+   "vol_ratio": 3.1,
+   "main_inflow": 32790782.0,
+   "price": 25.04,
+   "high": 25.04,
+   "pre_close": 20.87
+  },
+  {
+   "code": "301212",
+   "name": "联盛化学",
+   "pct": 19.98,
+   "board": "化学制品",
+   "turnover": 2.34,
+   "vol_ratio": 1.24,
+   "main_inflow": 13060880.0,
+   "price": 22.58,
+   "high": 22.58,
+   "pre_close": 18.82
+  },
+  {
+   "code": "300343",
+   "name": "联创股份",
+   "pct": 19.11,
+   "board": "化学制品",
+   "turnover": 8.22,
+   "vol_ratio": 5.79,
+   "main_inflow": 8571650.0,
+   "price": 5.11,
+   "high": 5.14,
+   "pre_close": 4.29
+  },
+  {
+   "code": "688262",
+   "name": "国芯科技",
+   "pct": 17.91,
+   "board": "半导体",
+   "turnover": 12.32,
+   "vol_ratio": 2.63,
+   "main_inflow": 194857879.0,
+   "price": 29.69,
+   "high": 30.22,
+   "pre_close": 25.18
+  },
+  {
+   "code": "920640",
+   "name": "富士达",
+   "pct": 17.67,
+   "board": "通信设备",
+   "turnover": 8.01,
+   "vol_ratio": 2.69,
+   "main_inflow": 40892249.0,
+   "price": 25.7,
+   "high": 26.98,
+   "pre_close": 21.84
+  },
+  {
+   "code": "688268",
+   "name": "华特气体",
+   "pct": 17.67,
+   "board": "电子化学品Ⅱ",
+   "turnover": 13.94,
+   "vol_ratio": 3.55,
+   "main_inflow": 313515782.0,
+   "price": 119.03,
+   "high": 120.29,
+   "pre_close": 101.16
+  },
+  {
+   "code": "300579",
+   "name": "数字认证",
+   "pct": 16.02,
+   "board": "软件开发",
+   "turnover": 15.52,
+   "vol_ratio": 3.17,
+   "main_inflow": 115151692.0,
+   "price": 30.2,
+   "high": 31.24,
+   "pre_close": 26.03
+  },
+  {
+   "code": "688826",
+   "name": "频准激光",
+   "pct": 14.71,
+   "board": "光学光电子",
+   "turnover": 24.2,
+   "vol_ratio": 1.46,
+   "main_inflow": 124203343.0,
+   "price": 662.99,
+   "high": 673.3,
+   "pre_close": 577.99
+  },
+  {
+   "code": "688828",
+   "name": "国仪公司-U",
+   "pct": 14.62,
+   "board": "通用设备",
+   "turnover": 29.2,
+   "vol_ratio": 2.23,
+   "main_inflow": 44293202.0,
+   "price": 81.08,
+   "high": 84.0,
+   "pre_close": 70.74
+  },
+  {
+   "code": "688201",
+   "name": "ST信安",
+   "pct": 13.78,
+   "board": "软件开发",
+   "turnover": 6.16,
+   "vol_ratio": 3.64,
+   "main_inflow": 27229761.0,
+   "price": 8.42,
+   "high": 8.6,
+   "pre_close": 7.4
+  },
+  {
+   "code": "300572",
+   "name": "安车检测",
+   "pct": 13.43,
+   "board": "通用设备",
+   "turnover": 13.04,
+   "vol_ratio": 4.56,
+   "main_inflow": 21052052.0,
+   "price": 24.75,
+   "high": 26.18,
+   "pre_close": 21.82
+  },
+  {
+   "code": "688336",
+   "name": "三生国健",
+   "pct": 12.9,
+   "board": "生物制品",
+   "turnover": 2.29,
+   "vol_ratio": 1.91,
+   "main_inflow": 117402236.0,
+   "price": 35.1,
+   "high": 37.31,
+   "pre_close": 31.09
+  },
+  {
+   "code": "300722",
+   "name": "新余国科",
+   "pct": 12.77,
+   "board": "航天装备Ⅱ",
+   "turnover": 6.71,
+   "vol_ratio": 4.65,
+   "main_inflow": 49388372.0,
+   "price": 22.17,
+   "high": 23.59,
+   "pre_close": 19.66
+  },
+  {
+   "code": "688337",
+   "name": "普源精电",
+   "pct": 12.73,
+   "board": "通用设备",
+   "turnover": 4.53,
+   "vol_ratio": 2.36,
+   "main_inflow": 37478769.0,
+   "price": 38.7,
+   "high": 40.1,
+   "pre_close": 34.33
+  },
+  {
+   "code": "920033",
+   "name": "康普化学",
+   "pct": 12.64,
+   "board": "化学制品",
+   "turnover": 5.03,
+   "vol_ratio": 6.14,
+   "main_inflow": 2454220.0,
+   "price": 12.74,
+   "high": 13.7,
+   "pre_close": 11.31
+  },
+  {
+   "code": "688622",
+   "name": "*ST禾信",
+   "pct": 12.12,
+   "board": "通用设备",
+   "turnover": 1.78,
+   "vol_ratio": 3.32,
+   "main_inflow": 2144828.0,
+   "price": 117.2,
+   "high": 118.0,
+   "pre_close": 104.53
+  },
+  {
+   "code": "920402",
+   "name": "硅烷科技",
+   "pct": 12.11,
+   "board": "化学制品",
+   "turnover": 8.6,
+   "vol_ratio": 3.97,
+   "main_inflow": 8724300.0,
+   "price": 7.5,
+   "high": 8.34,
+   "pre_close": 6.69
+  },
+  {
+   "code": "300546",
+   "name": "雄帝科技",
+   "pct": 11.56,
+   "board": "计算机设备",
+   "turnover": 11.99,
+   "vol_ratio": 2.95,
+   "main_inflow": 28525933.0,
+   "price": 16.6,
+   "high": 17.36,
+   "pre_close": 14.88
+  },
+  {
+   "code": "300261",
+   "name": "雅本化学",
+   "pct": 11.28,
+   "board": "农化制品",
+   "turnover": 4.18,
+   "vol_ratio": 3.66,
+   "main_inflow": 8989783.0,
+   "price": 4.44,
+   "high": 4.63,
+   "pre_close": 3.99
+  },
+  {
+   "code": "688435",
+   "name": "英方软件",
+   "pct": 10.97,
+   "board": "软件开发",
+   "turnover": 9.37,
+   "vol_ratio": 2.08,
+   "main_inflow": 15823965.0,
+   "price": 27.0,
+   "high": 27.5,
+   "pre_close": 24.33
+  },
+  {
+   "code": "920489",
+   "name": "佳先股份",
+   "pct": 10.96,
+   "board": "化学原料",
+   "turnover": 21.07,
+   "vol_ratio": 1.64,
+   "main_inflow": 30752304.0,
+   "price": 14.17,
+   "high": 16.16,
+   "pre_close": 12.77
+  },
+  {
+   "code": "688549",
+   "name": "中巨芯-U",
+   "pct": 10.4,
+   "board": "电子化学品Ⅱ",
+   "turnover": 6.61,
+   "vol_ratio": 1.98,
+   "main_inflow": 172662425.0,
+   "price": 19.21,
+   "high": 20.5,
+   "pre_close": 17.4
+  },
+  {
+   "code": "300736",
+   "name": "百邦科技",
+   "pct": 10.4,
+   "board": "其他电子Ⅱ",
+   "turnover": 4.4,
+   "vol_ratio": 1.85,
+   "main_inflow": 10525963.0,
+   "price": 27.6,
+   "high": 28.2,
+   "pre_close": 25.0
+  },
+  {
+   "code": "300386",
+   "name": "飞天诚信",
+   "pct": 10.36,
+   "board": "计算机设备",
+   "turnover": 12.13,
+   "vol_ratio": 3.45,
+   "main_inflow": 40689815.0,
+   "price": 11.5,
+   "high": 11.79,
+   "pre_close": 10.42
+  },
+  {
+   "code": "000488",
+   "name": "ST晨鸣",
+   "pct": 10.26,
+   "board": "造纸",
+   "turnover": 1.29,
+   "vol_ratio": 1.51,
+   "main_inflow": 6492501.0,
+   "price": 1.72,
+   "high": 1.72,
+   "pre_close": 1.56
+  },
+  {
+   "code": "301062",
+   "name": "上海艾录",
+   "pct": 10.21,
+   "board": "包装印刷",
+   "turnover": 5.73,
+   "vol_ratio": 2.31,
+   "main_inflow": 3862313.0,
+   "price": 6.91,
+   "high": 7.09,
+   "pre_close": 6.27
+  },
+  {
+   "code": "300768",
+   "name": "迪普科技",
+   "pct": 10.2,
+   "board": "软件开发",
+   "turnover": 7.64,
+   "vol_ratio": 3.4,
+   "main_inflow": 38972671.0,
+   "price": 15.56,
+   "high": 16.07,
+   "pre_close": 14.12
+  },
+  {
+   "code": "000903",
+   "name": "ST云动",
+   "pct": 10.14,
+   "board": "汽车零部件",
+   "turnover": 0.74,
+   "vol_ratio": 0.79,
+   "main_inflow": 9108362.0,
+   "price": 1.63,
+   "high": 1.63,
+   "pre_close": 1.48
+  },
+  {
+   "code": "600212",
+   "name": "绿能慧充",
+   "pct": 10.1,
+   "board": "其他电源设备Ⅱ",
+   "turnover": 1.26,
+   "vol_ratio": 0.77,
+   "main_inflow": 18447136.0,
+   "price": 4.25,
+   "high": 4.25,
+   "pre_close": 3.86
+  },
+  {
+   "code": "002274",
+   "name": "华昌化工",
+   "pct": 10.09,
+   "board": "化学原料",
+   "turnover": 5.22,
+   "vol_ratio": 3.94,
+   "main_inflow": 22470442.0,
+   "price": 4.91,
+   "high": 4.91,
+   "pre_close": 4.46
+  },
+  {
+   "code": "000788",
+   "name": "北大医药",
+   "pct": 10.09,
+   "board": "化学制药",
+   "turnover": 5.81,
+   "vol_ratio": 2.79,
+   "main_inflow": 53530116.0,
+   "price": 5.13,
+   "high": 5.13,
+   "pre_close": 4.66
+  },
+  {
+   "code": "000564",
+   "name": "供销大集",
+   "pct": 10.08,
+   "board": "一般零售",
+   "turnover": 4.01,
+   "vol_ratio": 2.25,
+   "main_inflow": 249097029.0,
+   "price": 1.42,
+   "high": 1.42,
+   "pre_close": 1.29
+  },
+  {
+   "code": "000691",
+   "name": "亚太实业",
+   "pct": 10.07,
+   "board": "化学原料",
+   "turnover": 4.92,
+   "vol_ratio": 1.66,
+   "main_inflow": 23505173.0,
+   "price": 6.67,
+   "high": 6.67,
+   "pre_close": 6.06
+  },
+  {
+   "code": "002383",
+   "name": "合众思壮",
+   "pct": 10.06,
+   "board": "军工电子Ⅱ",
+   "turnover": 2.08,
+   "vol_ratio": 1.37,
+   "main_inflow": 57388575.0,
+   "price": 6.78,
+   "high": 6.78,
+   "pre_close": 6.16
+  },
+  {
+   "code": "002226",
+   "name": "江南化工",
+   "pct": 10.06,
+   "board": "化学制品",
+   "turnover": 0.61,
+   "vol_ratio": 0.12,
+   "main_inflow": 72935388.0,
+   "price": 6.78,
+   "high": 6.78,
+   "pre_close": 6.16
+  },
+  {
+   "code": "000536",
+   "name": "华映科技",
+   "pct": 10.06,
+   "board": "光学光电子",
+   "turnover": 3.01,
+   "vol_ratio": 1.1,
+   "main_inflow": 170998523.0,
+   "price": 3.61,
+   "high": 3.61,
+   "pre_close": 3.28
+  },
+  {
+   "code": "002096",
+   "name": "易普力",
+   "pct": 10.06,
+   "board": "化学制品",
+   "turnover": 0.65,
+   "vol_ratio": 1.53,
+   "main_inflow": 32100307.0,
+   "price": 9.41,
+   "high": 9.41,
+   "pre_close": 8.55
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "pct": 10.05,
+   "board": "IT服务Ⅱ",
+   "turnover": 4.25,
+   "vol_ratio": 1.38,
+   "main_inflow": 78523385.0,
+   "price": 10.73,
+   "high": 10.73,
+   "pre_close": 9.75
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "pct": 10.04,
+   "board": "IT服务Ⅱ",
+   "turnover": 15.67,
+   "vol_ratio": 0.88,
+   "main_inflow": 98729439.0,
+   "price": 12.6,
+   "high": 12.6,
+   "pre_close": 11.45
+  },
+  {
+   "code": "002549",
+   "name": "凯美特气",
+   "pct": 10.04,
+   "board": "化学制品",
+   "turnover": 10.31,
+   "vol_ratio": 2.33,
+   "main_inflow": 142664446.0,
+   "price": 12.6,
+   "high": 12.6,
+   "pre_close": 11.45
+  },
+  {
+   "code": "000525",
+   "name": "红太阳",
+   "pct": 10.04,
+   "board": "农化制品",
+   "turnover": 13.82,
+   "vol_ratio": 1.36,
+   "main_inflow": 8284191.0,
+   "price": 5.7,
+   "high": 5.7,
+   "pre_close": 5.18
+  },
+  {
+   "code": "600722",
+   "name": "金牛化工",
+   "pct": 10.03,
+   "board": "化学原料",
+   "turnover": 15.56,
+   "vol_ratio": 0.73,
+   "main_inflow": 279999486.0,
+   "price": 15.79,
+   "high": 15.79,
+   "pre_close": 14.35
+  },
+  {
+   "code": "002634",
+   "name": "*ST棒杰",
+   "pct": 10.03,
+   "board": "服装家纺",
+   "turnover": 0.54,
+   "vol_ratio": 0.24,
+   "main_inflow": 5496800.0,
+   "price": 3.29,
+   "high": 3.29,
+   "pre_close": 2.99
+  },
+  {
+   "code": "603029",
+   "name": "天鹅股份",
+   "pct": 10.03,
+   "board": "专用设备",
+   "turnover": 7.24,
+   "vol_ratio": 3.27,
+   "main_inflow": 26698370.0,
+   "price": 16.56,
+   "high": 16.56,
+   "pre_close": 15.05
+  },
+  {
+   "code": "003002",
+   "name": "壶化股份",
+   "pct": 10.03,
+   "board": "化学制品",
+   "turnover": 10.78,
+   "vol_ratio": 1.96,
+   "main_inflow": 12686286.0,
+   "price": 14.04,
+   "high": 14.04,
+   "pre_close": 12.76
+  },
+  {
+   "code": "603227",
+   "name": "雪峰科技",
+   "pct": 10.03,
+   "board": "化学制品",
+   "turnover": 2.34,
+   "vol_ratio": 3.36,
+   "main_inflow": 33578342.0,
+   "price": 7.13,
+   "high": 7.13,
+   "pre_close": 6.48
+  },
+  {
+   "code": "600560",
+   "name": "金自天正",
+   "pct": 10.03,
+   "board": "专用设备",
+   "turnover": 2.36,
+   "vol_ratio": 1.09,
+   "main_inflow": 32665460.0,
+   "price": 11.08,
+   "high": 11.08,
+   "pre_close": 10.07
+  },
+  {
+   "code": "002915",
+   "name": "中欣氟材",
+   "pct": 10.03,
+   "board": "化学制品",
+   "turnover": 8.04,
+   "vol_ratio": 3.81,
+   "main_inflow": 71904534.0,
+   "price": 14.92,
+   "high": 14.92,
+   "pre_close": 13.56
+  },
+  {
+   "code": "002783",
+   "name": "凯龙股份",
+   "pct": 10.03,
+   "board": "化学制品",
+   "turnover": 4.48,
+   "vol_ratio": 3.87,
+   "main_inflow": 31975148.0,
+   "price": 7.46,
+   "high": 7.46,
+   "pre_close": 6.78
+  },
+  {
+   "code": "002093",
+   "name": "国脉科技",
+   "pct": 10.03,
+   "board": "教育",
+   "turnover": 3.46,
+   "vol_ratio": 1.39,
+   "main_inflow": 82117289.0,
+   "price": 7.46,
+   "high": 7.46,
+   "pre_close": 6.78
+  },
+  {
+   "code": "003017",
+   "name": "大洋生物",
+   "pct": 10.02,
+   "board": "化学原料",
+   "turnover": 8.87,
+   "vol_ratio": 2.34,
+   "main_inflow": 38486726.0,
+   "price": 20.31,
+   "high": 20.31,
+   "pre_close": 18.46
+  },
+  {
+   "code": "002268",
+   "name": "电科网安",
+   "pct": 10.02,
+   "board": "计算机设备",
+   "turnover": 4.21,
+   "vol_ratio": 1.52,
+   "main_inflow": 103339428.0,
+   "price": 15.37,
+   "high": 15.37,
+   "pre_close": 13.97
+  },
+  {
+   "code": "002909",
+   "name": "集泰股份",
+   "pct": 10.02,
+   "board": "化学制品",
+   "turnover": 4.48,
+   "vol_ratio": 1.22,
+   "main_inflow": 29665607.0,
+   "price": 5.82,
+   "high": 5.82,
+   "pre_close": 5.29
+  },
+  {
+   "code": "603583",
+   "name": "捷昌驱动",
+   "pct": 10.02,
+   "board": "自动化设备",
+   "turnover": 6.34,
+   "vol_ratio": 3.2,
+   "main_inflow": 119983319.0,
+   "price": 30.64,
+   "high": 30.64,
+   "pre_close": 27.85
+  },
+  {
+   "code": "001358",
+   "name": "兴欣新材",
+   "pct": 10.02,
+   "board": "化学制品",
+   "turnover": 27.44,
+   "vol_ratio": 1.0,
+   "main_inflow": 92661619.0,
+   "price": 33.06,
+   "high": 33.06,
+   "pre_close": 30.05
+  },
+  {
+   "code": "002037",
+   "name": "保利联合",
+   "pct": 10.01,
+   "board": "化学制品",
+   "turnover": 1.16,
+   "vol_ratio": 0.27,
+   "main_inflow": 30501390.0,
+   "price": 8.24,
+   "high": 8.24,
+   "pre_close": 7.49
+  },
+  {
+   "code": "001255",
+   "name": "博菲电气",
+   "pct": 10.01,
+   "board": "塑料",
+   "turnover": 2.57,
+   "vol_ratio": 1.37,
+   "main_inflow": 15278087.0,
+   "price": 23.19,
+   "high": 23.19,
+   "pre_close": 21.08
+  },
+  {
+   "code": "002407",
+   "name": "多氟多",
+   "pct": 10.01,
+   "board": "化学制品",
+   "turnover": 11.4,
+   "vol_ratio": 2.16,
+   "main_inflow": 376477090.0,
+   "price": 23.74,
+   "high": 23.74,
+   "pre_close": 21.58
+  },
+  {
+   "code": "605289",
+   "name": "罗曼股份",
+   "pct": 10.01,
+   "board": "专业工程",
+   "turnover": 0.62,
+   "vol_ratio": 0.25,
+   "main_inflow": 23861846.0,
+   "price": 60.56,
+   "high": 60.56,
+   "pre_close": 55.05
+  },
+  {
+   "code": "605198",
+   "name": "安德利",
+   "pct": 10.01,
+   "board": "农产品加工",
+   "turnover": 0.6,
+   "vol_ratio": 0.79,
+   "main_inflow": 16695187.0,
+   "price": 48.15,
+   "high": 48.15,
+   "pre_close": 43.77
+  },
+  {
+   "code": "001223",
+   "name": "欧克科技",
+   "pct": 10.01,
+   "board": "自动化设备",
+   "turnover": 4.34,
+   "vol_ratio": 2.42,
+   "main_inflow": 25543122.0,
+   "price": 33.53,
+   "high": 33.53,
+   "pre_close": 30.48
+  },
+  {
+   "code": "603206",
+   "name": "嘉环科技",
+   "pct": 10.01,
+   "board": "通信服务",
+   "turnover": 1.34,
+   "vol_ratio": 0.17,
+   "main_inflow": 43777594.0,
+   "price": 18.47,
+   "high": 18.47,
+   "pre_close": 16.79
+  },
+  {
+   "code": "002971",
+   "name": "和远气体",
+   "pct": 10.01,
+   "board": "化学制品",
+   "turnover": 10.39,
+   "vol_ratio": 2.21,
+   "main_inflow": 76612453.0,
+   "price": 37.27,
+   "high": 37.27,
+   "pre_close": 33.88
+  },
+  {
+   "code": "002246",
+   "name": "北化股份",
+   "pct": 10.0,
+   "board": "化学制品",
+   "turnover": 0.56,
+   "vol_ratio": 0.1,
+   "main_inflow": 39403398.0,
+   "price": 24.74,
+   "high": 24.74,
+   "pre_close": 22.49
+  },
+  {
+   "code": "003007",
+   "name": "直真科技",
+   "pct": 10.0,
+   "board": "软件开发",
+   "turnover": 20.73,
+   "vol_ratio": 3.31,
+   "main_inflow": 23524812.0,
+   "price": 40.7,
+   "high": 40.7,
+   "pre_close": 37.0
+  },
+  {
+   "code": "002131",
+   "name": "利欧股份",
+   "pct": 10.0,
+   "board": "通用设备",
+   "turnover": 10.22,
+   "vol_ratio": 1.8,
+   "main_inflow": 1269275360.0,
+   "price": 4.4,
+   "high": 4.4,
+   "pre_close": 4.0
+  },
+  {
+   "code": "002069",
+   "name": "獐子岛",
+   "pct": 10.0,
+   "board": "渔业",
+   "turnover": 7.27,
+   "vol_ratio": 0.79,
+   "main_inflow": 48538113.0,
+   "price": 3.74,
+   "high": 3.74,
+   "pre_close": 3.4
+  },
+  {
+   "code": "002058",
+   "name": "紫竹高科",
+   "pct": 10.0,
+   "board": "电池",
+   "turnover": 8.11,
+   "vol_ratio": 1.06,
+   "main_inflow": 58352284.0,
+   "price": 21.45,
+   "high": 21.45,
+   "pre_close": 19.5
+  },
+  {
+   "code": "002046",
+   "name": "国机精工",
+   "pct": 10.0,
+   "board": "通用设备",
+   "turnover": 2.47,
+   "vol_ratio": 0.62,
+   "main_inflow": 133411048.0,
+   "price": 38.94,
+   "high": 38.94,
+   "pre_close": 35.4
+  },
+  {
+   "code": "000668",
+   "name": "荣丰控股",
+   "pct": 10.0,
+   "board": "房地产开发",
+   "turnover": 2.05,
+   "vol_ratio": 0.9,
+   "main_inflow": 9374528.0,
+   "price": 14.08,
+   "high": 14.08,
+   "pre_close": 12.8
+  },
+  {
+   "code": "603823",
+   "name": "百合花",
+   "pct": 10.0,
+   "board": "化学制品",
+   "turnover": 7.67,
+   "vol_ratio": 2.67,
+   "main_inflow": 184472687.0,
+   "price": 33.12,
+   "high": 33.12,
+   "pre_close": 30.11
+  },
+  {
+   "code": "603232",
+   "name": "格尔软件",
+   "pct": 9.99,
+   "board": "软件开发",
+   "turnover": 4.93,
+   "vol_ratio": 0.68,
+   "main_inflow": 70676931.0,
+   "price": 17.61,
+   "high": 17.61,
+   "pre_close": 16.01
+  },
+  {
+   "code": "600378",
+   "name": "昊华科技",
+   "pct": 9.99,
+   "board": "化学制品",
+   "turnover": 0.82,
+   "vol_ratio": 0.39,
+   "main_inflow": 100919212.0,
+   "price": 35.22,
+   "high": 35.22,
+   "pre_close": 32.02
+  },
+  {
+   "code": "000062",
+   "name": "深圳华强",
+   "pct": 9.99,
+   "board": "其他电子Ⅱ",
+   "turnover": 12.65,
+   "vol_ratio": 2.4,
+   "main_inflow": 208257312.0,
+   "price": 26.09,
+   "high": 26.09,
+   "pre_close": 23.72
+  },
+  {
+   "code": "603738",
+   "name": "泰晶科技",
+   "pct": 9.99,
+   "board": "元件",
+   "turnover": 4.13,
+   "vol_ratio": 0.75,
+   "main_inflow": 129095326.0,
+   "price": 25.98,
+   "high": 25.98,
+   "pre_close": 23.62
+  },
+  {
+   "code": "002104",
+   "name": "恒宝股份",
+   "pct": 9.99,
+   "board": "通信设备",
+   "turnover": 8.62,
+   "vol_ratio": 1.45,
+   "main_inflow": 138747864.0,
+   "price": 9.47,
+   "high": 9.47,
+   "pre_close": 8.61
+  },
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "pct": 9.99,
+   "board": "IT服务Ⅱ",
+   "turnover": 18.17,
+   "vol_ratio": 8.36,
+   "main_inflow": 856278256.0,
+   "price": 22.36,
+   "high": 22.36,
+   "pre_close": 20.33
+  },
+  {
+   "code": "002065",
+   "name": "东华软件",
+   "pct": 9.99,
+   "board": "IT服务Ⅱ",
+   "turnover": 2.89,
+   "vol_ratio": 1.18,
+   "main_inflow": 235036015.0,
+   "price": 7.38,
+   "high": 7.38,
+   "pre_close": 6.71
+  },
+  {
+   "code": "001308",
+   "name": "康冠科技",
+   "pct": 9.98,
+   "board": "光学光电子",
+   "turnover": 2.32,
+   "vol_ratio": 1.65,
+   "main_inflow": 61471419.0,
+   "price": 21.59,
+   "high": 21.59,
+   "pre_close": 19.63
+  },
+  {
+   "code": "003040",
+   "name": "楚天龙",
+   "pct": 9.98,
+   "board": "通信设备",
+   "turnover": 19.32,
+   "vol_ratio": 1.68,
+   "main_inflow": 92222316.0,
+   "price": 13.66,
+   "high": 13.66,
+   "pre_close": 12.42
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "pct": 9.98,
+   "board": "软件开发",
+   "turnover": 19.45,
+   "vol_ratio": 2.03,
+   "main_inflow": 75334686.0,
+   "price": 20.49,
+   "high": 20.49,
+   "pre_close": 18.63
+  },
+  {
+   "code": "002265",
+   "name": "建设工业",
+   "pct": 9.98,
+   "board": "汽车零部件",
+   "turnover": 5.97,
+   "vol_ratio": 2.38,
+   "main_inflow": 384600248.0,
+   "price": 23.91,
+   "high": 23.91,
+   "pre_close": 21.74
+  },
+  {
+   "code": "001322",
+   "name": "箭牌家居",
+   "pct": 9.98,
+   "board": "家居用品",
+   "turnover": 0.42,
+   "vol_ratio": 1.41,
+   "main_inflow": 12583153.0,
+   "price": 5.95,
+   "high": 5.95,
+   "pre_close": 5.41
+  },
+  {
+   "code": "002767",
+   "name": "先锋电子",
+   "pct": 9.98,
+   "board": "通用设备",
+   "turnover": 9.25,
+   "vol_ratio": 2.35,
+   "main_inflow": 1842662.0,
+   "price": 16.42,
+   "high": 16.42,
+   "pre_close": 14.93
+  },
+  {
+   "code": "600745",
+   "name": "*ST闻泰",
+   "pct": 9.98,
+   "board": "半导体",
+   "turnover": 4.81,
+   "vol_ratio": 1.67,
+   "main_inflow": 120631638.0,
+   "price": 10.91,
+   "high": 10.91,
+   "pre_close": 9.92
+  },
+  {
+   "code": "600328",
+   "name": "中盐化工",
+   "pct": 9.98,
+   "board": "化学原料",
+   "turnover": 3.67,
+   "vol_ratio": 3.97,
+   "main_inflow": 48491871.0,
+   "price": 5.4,
+   "high": 5.4,
+   "pre_close": 4.91
+  },
+  {
+   "code": "603977",
+   "name": "国泰集团",
+   "pct": 9.98,
+   "board": "化学制品",
+   "turnover": 6.14,
+   "vol_ratio": 4.11,
+   "main_inflow": 66457427.0,
+   "price": 10.36,
+   "high": 10.36,
+   "pre_close": 9.42
+  }
+ ]
+}

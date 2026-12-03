@@ -4,9 +4,18 @@
  "initial_capital": 1000,
  "total_costs": 0.0,
  "pending_trades": [],
- "rebalance_state": {},
- "nav_history": [],
+ "rebalance_state": {
+  "last_date": "2026-12-03",
+  "count": 0
+ },
+ "nav_history": [
+  {
+   "date": "2026-12-03",
+   "value": 1000
+  }
+ ],
  "gate_state": {
-  "gated_out": false
- }
+  "gated_out": true
+ },
+ "trades": []
 }

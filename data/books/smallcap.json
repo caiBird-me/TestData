@@ -17,6 +17,14 @@
   {
    "date": "2026-09-09",
    "value": 1000
+  },
+  {
+   "date": "2026-12-03",
+   "value": 1000
   }
- ]
+ ],
+ "trades": [],
+ "smallcap_state": {
+  "last_rebalance_month": "2026-12"
+ }
 }
