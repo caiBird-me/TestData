@@ -531,12 +531,12 @@
   ],
   "buy_date": null,
   "buy_price": null,
-  "status": "pending",
+  "status": "cancelled",
   "settle_date": null,
   "settle_price": null,
   "pnl": null,
   "pnl_pct": null,
-  "reason": ""
+  "reason": "信号过期（非次日，作废）"
  },
  {
   "code": "002642",
@@ -551,12 +551,12 @@
   "ltb_labels": [],
   "buy_date": null,
   "buy_price": null,
-  "status": "pending",
+  "status": "cancelled",
   "settle_date": null,
   "settle_price": null,
   "pnl": null,
   "pnl_pct": null,
-  "reason": ""
+  "reason": "信号过期（非次日，作废）"
  },
  {
   "code": "002131",
@@ -571,12 +571,12 @@
   "ltb_labels": [],
   "buy_date": null,
   "buy_price": null,
-  "status": "pending",
+  "status": "cancelled",
   "settle_date": null,
   "settle_price": null,
   "pnl": null,
   "pnl_pct": null,
-  "reason": ""
+  "reason": "信号过期（非次日，作废）"
  },
  {
   "code": "600560",
@@ -591,12 +591,12 @@
   "ltb_labels": [],
   "buy_date": null,
   "buy_price": null,
-  "status": "pending",
+  "status": "cancelled",
   "settle_date": null,
   "settle_price": null,
   "pnl": null,
   "pnl_pct": null,
-  "reason": ""
+  "reason": "信号过期（非次日，作废）"
  },
  {
   "code": "002232",
@@ -611,11 +611,11 @@
   "ltb_labels": [],
   "buy_date": null,
   "buy_price": null,
-  "status": "pending",
+  "status": "cancelled",
   "settle_date": null,
   "settle_price": null,
   "pnl": null,
   "pnl_pct": null,
-  "reason": ""
+  "reason": "信号过期（非次日，作废）"
  }
 ]
