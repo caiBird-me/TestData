@@ -3,29 +3,18 @@
  "positions": [],
  "initial_capital": 1000,
  "total_costs": 0.0,
- "pending_trades": [
-  {
-   "action": "buy",
-   "code": "512480",
-   "name": "半导体ETF",
-   "slot": true,
-   "date": "2026-12-03"
-  },
-  {
-   "action": "buy",
-   "code": "512760",
-   "name": "芯片ETF",
-   "slot": true,
-   "date": "2026-12-03"
-  }
- ],
+ "pending_trades": [],
  "rebalance_state": {
   "last_date": "2026-12-03",
-  "count": 0
+  "count": 5
  },
  "nav_history": [
   {
    "date": "2026-12-03",
+   "value": 1000
+  },
+  {
+   "date": "2026-12-10",
    "value": 1000
   }
  ],

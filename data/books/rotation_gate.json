@@ -6,11 +6,15 @@
  "pending_trades": [],
  "rebalance_state": {
   "last_date": "2026-12-03",
-  "count": 0
+  "count": 5
  },
  "nav_history": [
   {
    "date": "2026-12-03",
+   "value": 1000
+  },
+  {
+   "date": "2026-12-10",
    "value": 1000
   }
  ],
