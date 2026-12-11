@@ -80,12 +80,10 @@ lowfreq:
 paband:
   virtual_only: true
 
+# ---------- 通知（已全面停用外发） ----------
+# 2026-12-11 起 Server酱(微信)通道彻底移除：无 Secret、无外发代码、无 SendKey 入口。
+# 所有报告只控制台打印 + 本地留档 data/logs/（CI 提交回仓库）。git 历史即审计线索。
 notify:
-  # ⚠️ 出于安全考虑，SendKey 不写入本文件（会随git推送到云端造成泄露）。
-  # 本地使用：先执行  set SERVERCHAN_KEY=你的SendKey  再运行程序；
-  # 云端使用：配置 GitHub Secrets 的 SERVERCHAN_KEY（见 README）。
-  serverchan_key: ""
-  # 推送渠道: serverchan / console / both（2026-11-23 起停用外部推送：console 只打印+本地留档）
   channel: "console"
 
 schedule_note: "云端GitHub Actions: 北京时间 19:10 收盘复盘（含龙虎榜）+ 低频四账本 / 09:32 开盘确认 / 14:45 尾卖提醒（virtual_only时跳过）"

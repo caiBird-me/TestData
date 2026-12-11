@@ -107,7 +107,7 @@ def evening_report(date_str, themes, limit_ups, picks, risk_rules, pause, settle
         lines.append("- 今日无明显主线（涨停分散）")
     lines.append("")
 
-    # 候选池（一行一事实：微信手机端窄屏，长横线拼接会折行错乱）
+    # 候选池（一行一事实：长横线拼接在窄屏/日志查看器会折行错乱）
     lines.append("**🎯 明日候选池（按打分排序）**")
     if not picks:
         lines.append("- 今日无符合条件的候选，明日观望")

@@ -334,8 +334,8 @@ def run_morning(cfg):
     md = report.morning_report(date_str, plan, rejected, rules,
                                pause_reason if pause else None, sentiment, sentiment_bad,
                                position_actions, promo_rate, promo_bad)
-    # 打板降级纯虚拟盘：作战计划是可执行指令，只打日志不推送微信
-    # （虚拟买入照常记账——对照组数据继续积累，情绪指标由 evening 推送）
+    # 打板降级纯虚拟盘：作战计划是可执行指令，只打日志+留档不外发
+    # （虚拟买入照常记账——对照组数据继续积累，情绪指标由 evening 留档）
     if _paband_virtual_only(cfg):
         print("[morning] 打板已降级纯虚拟盘（virtual_only），作战计划只打日志不推送")
         _console_log(md)
@@ -976,7 +976,7 @@ def main():
             return run_backtest(cfg, start, end, mode)
         return run_stats(cfg)
     except Exception:
-        # 异常也要推送到微信——否则云端挂了你只会看到workflow变红
+        # 异常也要留档——否则云端挂了你只会看到workflow变红（推送已移除，只打印+留档）
         import traceback
         tb = traceback.format_exc()
         print(tb)

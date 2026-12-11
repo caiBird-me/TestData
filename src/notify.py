@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""推送模块：Server酱(微信) + 控制台。无 Key 时自动降级为仅控制台。"""
-import os
+"""报告输出：控制台打印 + 本地留档。
+
+2026-12-11 起外部推送（Server酱微信/邮件/一切外发）彻底移除——
+send() 只打印并落盘 data/logs/，不存在任何网络外发路径。
+"""
 import re
 import shutil
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-
-import requests
 
 # 报告留档目录（CI 的 evening/lowfreq job 会 git add data/ 提交回仓库，
 # 用户本地 git pull 即得全量推送历史，不必再从微信复制报告对账）。
@@ -42,9 +43,20 @@ def _cleanup_logs(keep_days=LOG_KEEP_DAYS):
     return removed
 
 
+def send(cfg, title, markdown):
+    """输出报告：控制台 + 本地留档。参数 cfg/title 保持既有调用签名不变。"""
+    # Windows 控制台打印（替换编码避免乱码）
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except AttributeError:
+        pass
+    print(markdown)
+    _archive(title, markdown)   # 本地留档（报告先落盘，留档失败不阻断打印）
+    return True
+
+
 def _archive(title, markdown):
-    """推送报告本地留档：按天目录/按标题文件，同标题重跑覆盖。
-    失败只警告不阻断推送。"""
+    """报告本地留档：按天目录/按标题文件，同标题重跑覆盖。失败只警告。"""
     try:
         now = datetime.now(CN_TZ)
         day_dir = LOG_DIR / f"{now:%Y-%m-%d}"
@@ -59,50 +71,3 @@ def _archive(title, markdown):
             print(f"[notify] 清理 {removed} 个过期日志目录（>{LOG_KEEP_DAYS}天）")
     except OSError as e:
         print(f"[notify] 报告留档失败: {e}")
-
-
-def _get_key(cfg):
-    """取 Server酱 Key。2026-11-23 起除非显式 opts-in，一律返回空——
-    用户要停止所有外部推送（微信/邮件/任何通知），此处是硬关闭点：
-    即使 config channel 被改回 serverchan 或环境残留 SERVERCHAN_KEY，
-    send() 因 key 为空退化为仅控制台+本地留档，绝不外发。"""
-    if not cfg.get("notify", {}).get("allow_external", False):
-        return ""
-    key = (cfg.get("notify", {}).get("serverchan_key") or "").strip()
-    if not key:
-        key = os.environ.get("SERVERCHAN_KEY", "").strip()
-    return key
-
-
-def send(cfg, title, markdown):
-    """按配置推送。channel: serverchan / console / both"""
-    channel = cfg.get("notify", {}).get("channel", "console")
-    # Windows 控制台打印（替换编码避免乱码）
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except AttributeError:
-        pass
-    print(markdown)
-    _archive(title, markdown)   # 本地留档（无论推送成败，报告先落盘）
-
-    if channel == "console":
-        return True
-    key = _get_key(cfg)
-    if not key:
-        print("[notify] 未配置 Server酱 Key，仅控制台输出")
-        return False
-    if channel == "both" or channel == "serverchan":
-        try:
-            r = requests.post(
-                f"https://sctapi.ftqq.com/{key}.send",
-                data={"title": title[:32], "desp": markdown},
-                timeout=15,
-            )
-            js = r.json()
-            if js.get("code") == 0:
-                print("[notify] 微信推送成功")
-                return True
-            print(f"[notify] 推送失败: {js}")
-        except (requests.RequestException, ValueError) as e:
-            print(f"[notify] 推送异常: {e}")
-    return False

@@ -29,17 +29,19 @@ py src\main.py backtest [etf|smallcap] [起始年 结束年]  # 回测（低频�
      git remote add origin git@github.com:你的用户名/gp.git
      git push -u origin main
      ```
-3. **配置 Secret**：仓库 → Settings → Secrets and variables → Actions → New repository secret
-   - Name: `SERVERCHAN_KEY`
-   - Value: 你的 SendKey
+3. **无需配置任何 Secret**：
 
-> ⚠️ **2026-11-23 起停止外部推送**：`notify.channel: console` + 代码层硬关闭点（`notify.allow_external` 缺省为 false），结果只留档 `data/logs/`、不发送微信/邮件。若未来要恢复外发，需改回 channel 且显式 `allow_external: true`。上两行的 Server酱 Secret 配置仅存档、不再使用。
+> ⚠️ **2026-11-23 起停止全部外部推送**：`notify.channel: console` + 代码层硬关闭点
+> （`notify.allow_external` 缺省为 false），结果只留档 `data/logs/`，不发送微信/邮件。
+> 原 Server酱（微信服务号）通道已于 2026-12-11 彻底移除：Secret 已删除、代码与文档
+> 不再含 SendKey 配置入口。若未来要恢复外发，需重新实现推送代码并显式
+> `allow_external: true`。
 
 推送完成后，到仓库 Actions 页面手动触发一次 workflow（Run workflow）验证链路。之后每个交易日自动运行：
 - 北京 09:32 开盘确认（virtual_only：虚拟买入照常记账，不推送指令）
 - 北京 14:45 尾卖提醒（virtual_only：直接跳过）
 - 北京 19:10 收盘复盘（🧪虚拟对照组：情绪温度计+打板虚拟盘数据）
-  + **低频虚拟账本**（补账今晚挂单 → 登记明晚信号 → 净值入账 → 推送）
+  + **低频虚拟账本**（补账今晚挂单 → 登记明晚信号 → 净值入账 → 本地留档）
 
 ## 低频三策略（当前主战场）
 
@@ -50,7 +52,7 @@ py src\main.py backtest [etf|smallcap] [起始年 结束年]  # 回测（低频�
 昨日涨停股均涨幅<0 → 次日开盘清仓持币；恢复后立即按当前动量重进）。回测显示默认
 闸门不改善 Calmar 比、且回测情绪序列与实盘温度计口径不同分布（创业板2020-08-24
 断点/ST不计入），阈值不能直接搬——影子账本用实盘读数累积样本外证据，不动真仓。
-每晚推送的全部报告留档 `data/logs/YYYY-MM-DD/`（按标题一文件，同日重跑覆盖不产生
+每晚生成的全部报告留档 `data/logs/YYYY-MM-DD/`（按标题一文件，同日重跑覆盖不产生
 重复条目；工作区保留 90 天，git 历史可找回更早版本；CI 提交回仓库）。
 
 | 策略 | 规则 | 调仓频率 |
